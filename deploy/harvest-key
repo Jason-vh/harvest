@@ -1,0 +1,32 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+
+case "${1:-}" in
+  openai) name=OPENAI_API_KEY ;;
+  *) echo 'Usage: sudo harvest-key openai' >&2; exit 2 ;;
+esac
+
+if [[ $EUID != 0 || ! -t 0 ]]; then
+  echo 'Run with sudo in an interactive terminal.' >&2
+  exit 1
+fi
+
+IFS= read -rs -p "Paste $name (hidden), then press Return: " secret
+printf '\n'
+if [[ ! $secret =~ ^[a-zA-Z0-9_.-]{16,512}$ ]]; then
+  echo 'Unexpected key format. Nothing changed.' >&2
+  exit 1
+fi
+
+file=/etc/harvest.env
+tmp=$(mktemp /etc/harvest.env.XXXXXX)
+trap 'rm -f -- "$tmp"' EXIT
+if [[ -f $file ]]; then
+  awk -F= -v name="$name" '$1 != name' "$file" > "$tmp"
+fi
+printf '%s=%s\n' "$name" "$secret" >> "$tmp"
+unset secret
+mv -f "$tmp" "$file"
+systemctl restart harvest
+echo 'Key saved. Reload Harvest and scan a photo to test it.'
