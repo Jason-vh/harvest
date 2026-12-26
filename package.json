@@ -25,5 +25,11 @@
     "vite": "^8.4.6",
     "vue-tsc": "^3.4.5"
   },
-  "private": true
+  "private": true,
+  "overrides": {
+    "tar": "^8.2.1",
+    "readdir-glob": {
+      "minimatch": "^11.0.27"
+    }
+  }
 }

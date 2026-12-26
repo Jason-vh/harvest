@@ -28,7 +28,7 @@ The model only reports what it sees. The rules are ordinary TypeScript: add the 
 
 ## Running it
 
-You need Node 24.15 or newer and an OpenAI API key.
+You need Node 24 (24.15 or later) and an OpenAI API key.
 
 ```sh
 npm ci
@@ -79,3 +79,7 @@ npx playwright install chromium webkit
 node tests/browser.mjs
 IOS=1 node tests/browser.mjs
 ```
+
+---
+
+Harvest is an unofficial hobby project. It isn't affiliated with or endorsed by Catan GmbH or Catan Studio.
